@@ -1,0 +1,153 @@
+Main.java
+import java.util.Scanner;
+public class Main {
+static Empleado[] empleados = new Empleado[29];
+static int totalEmpleados = 0;
+static Scanner scanner = new Scanner(System.in);
+public static void main(String[] args) {
+boolean activo = true;
+while (activo) {
+char opcion = menu();
+switch (opcion) {
+case '1':
+if (totalEmpleados >= empleados.length) {
+System.out.println("Capacidad máxima de empleados alcanzada.");
+break;
+}
+System.out.print("Nombre: ");
+String nombre = scanner.nextLine();
+System.out.print("Salario: ");
+int salario = scanner.nextInt();
+scanner.nextLine(); // Consumir salto de línea
+System.out.print("Sexo: ");
+String sexo = scanner.nextLine();
+System.out.print("Cargo: ");
+String cargo = scanner.nextLine();
+empleados[totalEmpleados++] = new Empleado(nombre, salario, sexo, cargo);
+System.out.println("Empleado registrado con éxito.");
+break;
+case '2':
+if (totalEmpleados == 0) {
+System.out.println("No hay empleados registrados.");
+} else {
+ordenarPorNombre(empleados, 0, totalEmpleados - 1);
+System.out.println("Lista de empleados ordenada por nombre:");
+for (int i = 0; i < totalEmpleados; i++) {
+Empleado e = empleados[i];
+System.out.println("Nombre: " + e.nombre + ", Salario: " + e.salario +
+", Sexo: " + e.sexo + ", Cargo: " + e.cargo)
+}}
+break;
+case '3':
+System.out.print("Ingrese el nombre del empleado a editar: ");
+String nombreEditar = scanner.nextLine();
+int indice = buscarEmpleado(nombreEditar);
+if (indice == -1) {
+System.out.println("Empleado no encontrado.");
+} else {
+char op = editar();
+switch (op) {
+case '1':
+System.out.print("Nuevo nombre: ");
+empleados[indice].nombre = scanner.nextLine();
+break;
+case '2':
+System.out.print("Nuevo salario: ");
+empleados[indice].salario = scanner.nextInt();
+scanner.nextLine(); 
+break;
+case '3':
+System.out.print("Nuevo sexo: ");
+empleados[indice].sexo = scanner.nextLine();
+break;
+case '4':
+System.out.print("Nuevo cargo: ");
+empleados[indice].cargo = scanner.nextLine();
+break;
+default:
+System.out.println("Opción no válida.");
+}}
+break;
+case '4':
+System.out.print("Ingrese el nombre del empleado a borrar: ");
+String nombreBorrar = scanner.nextLine();
+int pos = buscarEmpleado(nombreBorrar);
+if (pos == -1) {
+System.out.println("Empleado no encontrado.");
+} else {
+for (int i = pos; i < totalEmpleados - 1; i++) {
+empleados[i] = empleados[i + 1];
+}
+empleados[--totalEmpleados] = null;
+System.out.println("Empleado borrado.");
+break;
+case '5':
+activo = false;
+break;
+default:
+System.out.println("Opción no válida.");
+}}
+scanner.close();
+}
+public static char menu() {
+System.out.println("\n------ MENU ------");
+System.out.println("1. Crear usuario");
+System.out.println("2. Ver usuarios");
+System.out.println("3. Editar usuario");
+System.out.println("4. Borrar usuario");
+System.out.println("5. Salir");
+System.out.print("Opción: ");
+return scanner.nextLine().charAt(0);
+}
+public static char editar() {
+System.out.println("\n--- Editar ---");
+System.out.println("1. Nombre");
+System.out.println("2. Salario");
+System.out.println("3. Sexo");
+System.out.println("4. Cargo");
+System.out.print("Opción: ");
+return scanner.nextLine().charAt(0);
+}
+public static int buscarEmpleado(String nombre) {
+for (int i = 0; i < totalEmpleados; i++) {
+if (empleados[i].nombre.equalsIgnoreCase(nombre)) {
+return i;
+}}
+return -1;
+}
+public static void ordenarPorNombre(Empleado[] arr, int low, int high) {
+if (low < high) {
+int pi = particion(arr, low, high);
+ordenarPorNombre(arr, low, pi - 1);
+ordenarPorNombre(arr, pi + 1, high);
+}}
+public static int particion(Empleado[] arr, int low, int high) {
+Empleado pivote = arr[high];
+int i = low - 1;
+for (int j = low; j < high; j++) {
+if (arr[j].nombre.compareToIgnoreCase(pivote.nombre) < 0) {
+i++;
+Empleado temp = arr[i];
+arr[i] = arr[j];
+arr[j] = temp;
+}}
+Empleado temp = arr[i + 1];
+arr[i + 1] = arr[high];
+arr[high] = temp;
+return i + 1;
+}}
+
+
+//Empleado (es el objeto)
+public class Empleado {
+String nombre;
+int salario;
+String sexo;
+String cargo;
+public Empleado(String nombre, int salario, String sexo, String cargo) {
+this.nombre = nombre;
+this.salario = salario;
+this.sexo = sexo;
+this.cargo = cargo;
+}}
+//Marcos Rodriguez Samuel Rodriguez
